@@ -124,9 +124,7 @@
 
 /*
 ! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com
-*/
-
-/*
+*//*
 1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
 2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
 */
@@ -443,7 +441,6 @@ menu {
 /*
 Reset default styling for dialogs.
 */
-
 dialog {
   padding: 0;
 }
@@ -484,7 +481,6 @@ button,
 /*
 Make sure disabled buttons don't get the pointer cursor.
 */
-
 :disabled {
   cursor: default;
 }
@@ -518,12 +514,10 @@ video {
 }
 
 /* Make elements with the HTML hidden attribute stay hidden by default */
-
 [hidden]:where(:not([hidden="until-found"])) {
   display: none;
 }
-
-:root {
+  :root {
     --radius: 0.5rem;
 
     /* Space dark theme — default */
@@ -654,7 +648,7 @@ video {
     --chart-donut-6: #4ecdc4;
   }
 
-.light {
+  .light {
     color-scheme: light;
 
     --background: 0.98 0.004 240;
@@ -782,19 +776,19 @@ video {
     --chart-donut-6: #1f9d8f;
   }
 
-* {
+  * {
   border-color: oklch(var(--border));
 }
 
-html {
+  html {
     color-scheme: dark;
   }
 
-html.light {
+  html.light {
     color-scheme: light;
   }
 
-body {
+  body {
   background-color: oklch(var(--background));
   color: oklch(var(--foreground));
     font-family: "Plus Jakarta Sans", sans-serif;
@@ -807,7 +801,7 @@ body {
     min-height: 100vh;
 }
 
-html.light body {
+  html.light body {
     background: radial-gradient(
       ellipse at 20% 20%,
       oklch(0.97 0.012 235) 0%,
@@ -816,21 +810,18 @@ html.light body {
     );
   }
 
-::-webkit-scrollbar {
+  ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
-
-::-webkit-scrollbar-track {
+  ::-webkit-scrollbar-track {
     background: oklch(var(--card));
   }
-
-::-webkit-scrollbar-thumb {
+  ::-webkit-scrollbar-thumb {
     background: oklch(var(--border));
     border-radius: 3px;
   }
-
-::-webkit-scrollbar-thumb:hover {
+  ::-webkit-scrollbar-thumb:hover {
     background: oklch(var(--muted-foreground));
   }
 .sr-only {
@@ -1247,11 +1238,17 @@ html.light body {
 .max-h-\[300px\] {
   max-height: 300px;
 }
+.max-h-\[90dvh\] {
+  max-height: 90dvh;
+}
 .max-h-none {
   max-height: none;
 }
 .min-h-0 {
   min-height: 0px;
+}
+.min-h-10 {
+  min-height: 2.5rem;
 }
 .min-h-16 {
   min-height: 4rem;
@@ -1283,6 +1280,9 @@ html.light body {
 .w-2\.5 {
   width: 0.625rem;
 }
+.w-2\/3 {
+  width: 66.666667%;
+}
 .w-3 {
   width: 0.75rem;
 }
@@ -1294,6 +1294,9 @@ html.light body {
 }
 .w-4 {
   width: 1rem;
+}
+.w-40 {
+  width: 10rem;
 }
 .w-5 {
   width: 1.25rem;
@@ -1330,6 +1333,9 @@ html.light body {
 }
 .w-\[90px\] {
   width: 90px;
+}
+.w-\[calc\(100\%-1rem\)\] {
+  width: calc(100% - 1rem);
 }
 .w-auto {
   width: auto;
@@ -1386,6 +1392,9 @@ html.light body {
 }
 .max-w-\[calc\(100\%-2rem\)\] {
   max-width: calc(100% - 2rem);
+}
+.max-w-full {
+  max-width: 100%;
 }
 .max-w-max {
   max-width: -moz-max-content;
@@ -1521,6 +1530,9 @@ html.light body {
      -moz-user-select: none;
           user-select: none;
 }
+.resize-none {
+  resize: none;
+}
 .resize {
   resize: both;
 }
@@ -1588,6 +1600,9 @@ html.light body {
 }
 .justify-items-start {
   justify-items: start;
+}
+.gap-0 {
+  gap: 0px;
 }
 .gap-0\.5 {
   gap: 0.125rem;
@@ -1661,6 +1676,11 @@ html.light body {
   margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
   margin-bottom: calc(1rem * var(--tw-space-y-reverse));
 }
+.space-y-5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1.25rem * var(--tw-space-y-reverse));
+}
 .self-start {
   align-self: flex-start;
 }
@@ -1692,6 +1712,9 @@ html.light body {
 }
 .whitespace-nowrap {
   white-space: nowrap;
+}
+.whitespace-pre-wrap {
+  white-space: pre-wrap;
 }
 .text-balance {
   text-wrap: balance;
@@ -1761,6 +1784,9 @@ html.light body {
 }
 .border-l {
   border-left-width: 1px;
+}
+.border-l-2 {
+  border-left-width: 2px;
 }
 .border-r {
   border-right-width: 1px;
@@ -2035,6 +2061,9 @@ html.light body {
 }
 .pr-1 {
   padding-right: 0.25rem;
+}
+.pr-12 {
+  padding-right: 3rem;
 }
 .pr-2 {
   padding-right: 0.5rem;
@@ -2466,8 +2495,8 @@ html.light body {
 .ease-linear {
   animation-timing-function: linear;
 }
-/* Graph nebula ambient gradient */
-.graph-nebula-smooth {
+  /* Graph nebula ambient gradient */
+  .graph-nebula-smooth {
     background: radial-gradient(
       ellipse at 50% 42%,
       var(--graph-nebula-1) 0%,
@@ -2477,19 +2506,21 @@ html.light body {
       var(--graph-nebula-4) 100%
     );
   }
-/* Parallax background layer base — oversized so panning never reveals an edge */
-.graph-parallax-layer {
+
+  /* Parallax background layer base — oversized so panning never reveals an edge */
+  .graph-parallax-layer {
     position: absolute;
     inset: -25%;
     pointer-events: none;
     will-change: transform;
     transform: translate3d(0, 0, 0);
   }
-/* Star field fill */
-.graph-star-distant {
+
+  /* Star field fill */
+  .graph-star-distant {
     fill: var(--graph-star-distant);
   }
-.graph-star-near {
+  .graph-star-near {
     fill: var(--graph-star-near);
   }
 .\[--cell-size\:--spacing\(8\)\] {
@@ -3616,8 +3647,16 @@ html.light body {
     display: none;
   }
 
+  .sm\:min-h-8 {
+    min-height: 2rem;
+  }
+
   .sm\:w-64 {
     width: 16rem;
+  }
+
+  .sm\:w-auto {
+    width: auto;
   }
 
   .sm\:max-w-lg {
@@ -3636,12 +3675,25 @@ html.light body {
     flex-direction: row;
   }
 
+  .sm\:items-center {
+    align-items: center;
+  }
+
   .sm\:justify-end {
     justify-content: flex-end;
   }
 
+  .sm\:justify-between {
+    justify-content: space-between;
+  }
+
   .sm\:gap-2\.5 {
     gap: 0.625rem;
+  }
+
+  .sm\:px-6 {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 
   .sm\:pl-2\.5 {

@@ -12,23 +12,23 @@ check-deploy = true
 main = "src/backend/main.mo"
 
 [canisters.backend.check-stable]
-path = ".old/src/backend/dist/backend.most"
+path = "deployed/backend.most"
 
 [canisters.backend.migrations]
 chain = "src/backend/migrations"
 check-limit = 1
 
 [toolchain]
-moc = "1.16.0"
-lintoko = "0.11.0"
+moc = "2.3.0"
+lintoko = "0.12.0"
 
 [lint]
 extends = true
 
 [moc]
-args = [ "-W=M0235,M0223,M0236,M0237,M0254", "-A=M0241", "--default-persistent-actors", "--implicit-package=core", "-no-check-ir" ]
+args = [ "-W=M0235,M0223,M0236,M0237,M0254", "-A=M0241", "--implicit-package=core", "-no-check-ir" ]
 
 [dependencies]
-core = "2.6.2"
+core = "2.7.2"
 ic = "4.2.0"
 caffeineai-oql = "0.6.2"

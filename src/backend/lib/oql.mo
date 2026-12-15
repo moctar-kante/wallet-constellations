@@ -4,6 +4,7 @@ import Iter "mo:core/Iter";
 import Principal "mo:core/Principal";
 import Types "../types/userData";
 import CustomTokenTypes "../types/customToken";
+import SuggestionTypes "../types/suggestion";
 import UserDataLib "userData";
 import CustomTokenLib "customToken";
 
@@ -84,5 +85,15 @@ module {
         );
       }
     );
+  };
+
+  /// Iterate every suggestion row.
+  public func suggestionRows(store : SuggestionTypes.SuggestionStore) : Iter.Iter<SuggestionTypes.Suggestion> {
+    store.suggestions.values();
+  };
+
+  /// Flatten the per-suggestion comment lists into comment rows.
+  public func commentRows(store : SuggestionTypes.SuggestionStore) : Iter.Iter<SuggestionTypes.Comment> {
+    store.comments.values().flatMap(func list = list.values());
   };
 };

@@ -22,6 +22,7 @@ import { ManageTokensSection } from "./components/ManageTokensSection";
 import { OverviewPanel } from "./components/OverviewPanel";
 import { SavedWalletsPanel } from "./components/SavedWalletsPanel";
 import { StatusPanel } from "./components/StatusPanel";
+import { SuggestionWall } from "./components/SuggestionWall";
 import { TopBar } from "./components/TopBar";
 import { TransactionTable } from "./components/TransactionTable";
 import { UserManual } from "./components/UserManual";
@@ -414,6 +415,7 @@ export default function App() {
   const [comparisonActive, setComparisonActive] = useState(false);
   const [pinTrigger, setPinTrigger] = useState(0);
   const [addTokenOpen, setAddTokenOpen] = useState(false);
+  const [suggestionsOpen, setSuggestionsOpen] = useState(false);
 
   // Refs so the txLimit-change effect doesn't re-run on principal/navigate changes
   const currentPrincipalRef = useRef(currentPrincipal);
@@ -538,7 +540,7 @@ export default function App() {
             btcUnit={btcUnit}
             onBtcUnitChange={setBtcUnit}
           />
-          <Footer />
+          <Footer onOpenSuggestions={() => setSuggestionsOpen(true)} />
         </main>
       ) : (
         <main className="flex-1 flex flex-col gap-4 p-4 max-w-screen-2xl mx-auto w-full">
@@ -800,7 +802,19 @@ export default function App() {
         </main>
       )}
 
-      {!comparisonActive && <Footer />}
+      {!comparisonActive && (
+        <Footer onOpenSuggestions={() => setSuggestionsOpen(true)} />
+      )}
+
+      <SuggestionWall
+        open={suggestionsOpen}
+        onOpenChange={setSuggestionsOpen}
+        isLoggedIn={isLoggedIn}
+        principal={authPrincipal}
+        actor={actor}
+        authLoading={authLoading}
+        onLogin={login}
+      />
 
       {/* ICRC Debug Panel — toggle with Shift+D */}
       {debugMode && (

@@ -11,6 +11,13 @@ export interface Cell {
     value: Value;
     name: string;
 }
+export interface Comment {
+    id: bigint;
+    suggestionId: bigint;
+    createdAt: Timestamp;
+    text: string;
+    author: Principal;
+}
 export interface CustomToken {
     decimals: number;
     ledgerCanisterId: string;
@@ -26,6 +33,14 @@ export interface Result {
     hasMore: boolean;
     rows: Array<Array<Cell>>;
 }
+export interface SuggestionView {
+    id: bigint;
+    createdAt: Timestamp;
+    text: string;
+    author: Principal;
+    comments: Array<Comment>;
+}
+export type Timestamp = bigint;
 export type Value = {
     __kind__: "int";
     int: bigint;
@@ -50,6 +65,10 @@ export interface WalletLabel {
     walletLabel: string;
 }
 export interface backendInterface {
+    /**
+     * / Comment on a suggestion. The author is the caller; anonymous callers trap. Text must be 1-1000 characters.
+     */
+    addComment(suggestionId: bigint, text: string): Promise<Comment>;
     /**
      * / Add or upsert a custom token for the calling user, deduplicated by ledger canister ID.
      */
@@ -79,9 +98,17 @@ export interface backendInterface {
      * / Get all custom tokens tracked by the calling user.
      */
     listCustomTokens(): Promise<Array<CustomToken>>;
+    /**
+     * / List every suggestion, newest first, with comments oldest first. Open to anyone, including anonymous callers.
+     */
+    listSuggestions(): Promise<Array<SuggestionView>>;
     ping(): Promise<{
         status: string;
     }>;
+    /**
+     * / Post a suggestion. The author is the caller; anonymous callers trap. Text must be 1-1000 characters.
+     */
+    postSuggestion(text: string): Promise<SuggestionView>;
     /**
      * / Remove a custom token by ledger canister ID. Returns true when an entry was removed.
      */
@@ -94,6 +121,10 @@ export interface backendInterface {
      * / Remove the label for a specific wallet address.
      */
     removeLabel(address: string): Promise<void>;
+    /**
+     * / Remove a suggestion with its comments. Traps unless the caller is the original author.
+     */
+    removeSuggestion(suggestionId: bigint): Promise<void>;
     schema(): Promise<string>;
     /**
      * / Set or overwrite a wallet label for the calling user. Label is max 6 chars.

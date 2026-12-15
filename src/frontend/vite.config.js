@@ -14,16 +14,17 @@ process.env.STORAGE_GATEWAY_URL =
 
 export default defineConfig({
   logLevel: "error",
+  define: {
+    global: "globalThis",
+  },
   build: {
     emptyOutDir: true,
     sourcemap: false,
     minify: false,
   },
   optimizeDeps: {
-    esbuildOptions: {
-      define: {
-        global: "globalThis",
-      },
+    rolldownOptions: {
+      transform: { define: { global: "globalThis" } },
     },
   },
   server: {

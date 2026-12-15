@@ -11,6 +11,13 @@ import type { IDL } from '@icp-sdk/core/candid';
 import type { Principal } from '@icp-sdk/core/principal';
 
 export interface Cell { 'value' : Value, 'name' : string }
+export interface Comment {
+  'id' : bigint,
+  'suggestionId' : bigint,
+  'createdAt' : Timestamp,
+  'text' : string,
+  'author' : Principal,
+}
 export interface CustomToken {
   'decimals' : number,
   'ledgerCanisterId' : string,
@@ -20,6 +27,14 @@ export interface CustomToken {
 }
 export interface Favorite { 'address' : string, 'pinnedAt' : bigint }
 export interface Result { 'hasMore' : boolean, 'rows' : Array<Array<Cell>> }
+export interface SuggestionView {
+  'id' : bigint,
+  'createdAt' : Timestamp,
+  'text' : string,
+  'author' : Principal,
+  'comments' : Array<Comment>,
+}
+export type Timestamp = bigint;
 export type Value = { 'int' : bigint } |
   { 'nat' : bigint } |
   { 'float' : number } |
@@ -28,6 +43,10 @@ export type Value = { 'int' : bigint } |
   { 'text' : string };
 export interface WalletLabel { 'address' : string, 'walletLabel' : string }
 export interface _SERVICE {
+  /**
+   * / Comment on a suggestion. The author is the caller; anonymous callers trap. Text must be 1-1000 characters.
+   */
+  'addComment' : ActorMethod<[bigint, string], Comment>,
   /**
    * / Add or upsert a custom token for the calling user, deduplicated by ledger canister ID.
    */
@@ -60,7 +79,15 @@ export interface _SERVICE {
    * / Get all custom tokens tracked by the calling user.
    */
   'listCustomTokens' : ActorMethod<[], Array<CustomToken>>,
+  /**
+   * / List every suggestion, newest first, with comments oldest first. Open to anyone, including anonymous callers.
+   */
+  'listSuggestions' : ActorMethod<[], Array<SuggestionView>>,
   'ping' : ActorMethod<[], { 'status' : string }>,
+  /**
+   * / Post a suggestion. The author is the caller; anonymous callers trap. Text must be 1-1000 characters.
+   */
+  'postSuggestion' : ActorMethod<[string], SuggestionView>,
   /**
    * / Remove a custom token by ledger canister ID. Returns true when an entry was removed.
    */
@@ -73,6 +100,10 @@ export interface _SERVICE {
    * / Remove the label for a specific wallet address.
    */
   'removeLabel' : ActorMethod<[string], undefined>,
+  /**
+   * / Remove a suggestion with its comments. Traps unless the caller is the original author.
+   */
+  'removeSuggestion' : ActorMethod<[bigint], undefined>,
   'schema' : ActorMethod<[], string>,
   /**
    * / Set or overwrite a wallet label for the calling user. Label is max 6 chars.

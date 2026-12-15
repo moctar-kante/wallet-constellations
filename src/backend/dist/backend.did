@@ -12,6 +12,15 @@ type Value =
    "null";
    "text": text;
  };
+type Timestamp = int;
+type SuggestionView = 
+ record {
+   author: principal;
+   comments: vec Comment;
+   createdAt: Timestamp;
+   id: nat;
+   "text": text;
+ };
 type Result = 
  record {
    hasMore: bool;
@@ -30,12 +39,22 @@ type CustomToken =
    ledgerCanisterId: text;
    symbol: text;
  };
+type Comment = 
+ record {
+   author: principal;
+   createdAt: Timestamp;
+   id: nat;
+   suggestionId: nat;
+   "text": text;
+ };
 type Cell = 
  record {
    name: text;
    value: Value;
  };
 service : {
+  /// Comment on a suggestion. The author is the caller; anonymous callers trap. Text must be 1-1000 characters.
+  addComment: (suggestionId: nat, "text": text) -> (Comment);
   /// Add or upsert a custom token for the calling user, deduplicated by ledger canister ID.
   addCustomToken: (ledgerCanisterId: text, indexCanisterId: opt text, symbol:
    text, decimals: nat8) -> (CustomToken);
@@ -52,13 +71,19 @@ service : {
   getLabel: (address: text) -> (opt text) query;
   /// Get all custom tokens tracked by the calling user.
   listCustomTokens: () -> (vec CustomToken) query;
+  /// List every suggestion, newest first, with comments oldest first. Open to anyone, including anonymous callers.
+  listSuggestions: () -> (vec SuggestionView) query;
   ping: () -> (record {status: text;}) query;
+  /// Post a suggestion. The author is the caller; anonymous callers trap. Text must be 1-1000 characters.
+  postSuggestion: ("text": text) -> (SuggestionView);
   /// Remove a custom token by ledger canister ID. Returns true when an entry was removed.
   removeCustomToken: (ledgerCanisterId: text) -> (bool);
   /// Remove a wallet from the calling user's favorites.
   removeFavorite: (address: text) -> ();
   /// Remove the label for a specific wallet address.
   removeLabel: (address: text) -> ();
+  /// Remove a suggestion with its comments. Traps unless the caller is the original author.
+  removeSuggestion: (suggestionId: nat) -> ();
   schema: () -> (text) query;
   /// Set or overwrite a wallet label for the calling user. Label is max 6 chars.
   setLabel: (address: text, lbl: text) -> ();

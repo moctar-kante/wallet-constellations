@@ -57,6 +57,13 @@ export interface Cell {
     value: Value;
     name: string;
 }
+export interface Comment {
+    id: bigint;
+    suggestionId: bigint;
+    createdAt: Timestamp;
+    text: string;
+    author: Principal;
+}
 export interface CustomToken {
     decimals: number;
     ledgerCanisterId: string;
@@ -72,6 +79,14 @@ export interface Result {
     hasMore: boolean;
     rows: Array<Array<Cell>>;
 }
+export interface SuggestionView {
+    id: bigint;
+    createdAt: Timestamp;
+    text: string;
+    author: Principal;
+    comments: Array<Comment>;
+}
+export type Timestamp = bigint;
 export type Value = {
     __kind__: "int";
     int: bigint;
@@ -96,6 +111,10 @@ export interface WalletLabel {
     walletLabel: string;
 }
 export interface backendInterface {
+    /**
+     * / Comment on a suggestion. The author is the caller; anonymous callers trap. Text must be 1-1000 characters.
+     */
+    addComment(suggestionId: bigint, text: string): Promise<Comment>;
     /**
      * / Add or upsert a custom token for the calling user, deduplicated by ledger canister ID.
      */
@@ -125,9 +144,17 @@ export interface backendInterface {
      * / Get all custom tokens tracked by the calling user.
      */
     listCustomTokens(): Promise<Array<CustomToken>>;
+    /**
+     * / List every suggestion, newest first, with comments oldest first. Open to anyone, including anonymous callers.
+     */
+    listSuggestions(): Promise<Array<SuggestionView>>;
     ping(): Promise<{
         status: string;
     }>;
+    /**
+     * / Post a suggestion. The author is the caller; anonymous callers trap. Text must be 1-1000 characters.
+     */
+    postSuggestion(text: string): Promise<SuggestionView>;
     /**
      * / Remove a custom token by ledger canister ID. Returns true when an entry was removed.
      */
@@ -140,6 +167,10 @@ export interface backendInterface {
      * / Remove the label for a specific wallet address.
      */
     removeLabel(address: string): Promise<void>;
+    /**
+     * / Remove a suggestion with its comments. Traps unless the caller is the original author.
+     */
+    removeSuggestion(suggestionId: bigint): Promise<void>;
     schema(): Promise<string>;
     /**
      * / Set or overwrite a wallet label for the calling user. Label is max 6 chars.
@@ -149,6 +180,20 @@ export interface backendInterface {
 import type { Cell as _Cell, CustomToken as _CustomToken, Result as _Result, Value as _Value } from "./declarations/backend.did.d.ts";
 export class Backend implements backendInterface {
     constructor(private actor: ActorSubclass<_SERVICE>, private _uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, private _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, private processError?: (error: unknown) => never){}
+    async addComment(arg0: bigint, arg1: string): Promise<Comment> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.addComment(arg0, arg1);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.addComment(arg0, arg1);
+            return result;
+        }
+    }
     async addCustomToken(arg0: string, arg1: string | null, arg2: string, arg3: number): Promise<CustomToken> {
         if (this.processError) {
             try {
@@ -261,6 +306,20 @@ export class Backend implements backendInterface {
             return from_candid_vec_n13(this._uploadFile, this._downloadFile, result);
         }
     }
+    async listSuggestions(): Promise<Array<SuggestionView>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.listSuggestions();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.listSuggestions();
+            return result;
+        }
+    }
     async ping(): Promise<{
         status: string;
     }> {
@@ -274,6 +333,20 @@ export class Backend implements backendInterface {
             }
         } else {
             const result = await this.actor.ping();
+            return result;
+        }
+    }
+    async postSuggestion(arg0: string): Promise<SuggestionView> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.postSuggestion(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.postSuggestion(arg0);
             return result;
         }
     }
@@ -316,6 +389,20 @@ export class Backend implements backendInterface {
             }
         } else {
             const result = await this.actor.removeLabel(arg0);
+            return result;
+        }
+    }
+    async removeSuggestion(arg0: bigint): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.removeSuggestion(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.removeSuggestion(arg0);
             return result;
         }
     }

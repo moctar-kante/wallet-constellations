@@ -8,6 +8,14 @@
 
 import { IDL } from '@icp-sdk/core/candid';
 
+export const Timestamp = IDL.Int;
+export const Comment = IDL.Record({
+  'id' : IDL.Nat,
+  'suggestionId' : IDL.Nat,
+  'createdAt' : Timestamp,
+  'text' : IDL.Text,
+  'author' : IDL.Principal,
+});
 export const CustomToken = IDL.Record({
   'decimals' : IDL.Nat8,
   'ledgerCanisterId' : IDL.Text,
@@ -36,8 +44,16 @@ export const Favorite = IDL.Record({
   'address' : IDL.Text,
   'pinnedAt' : IDL.Int,
 });
+export const SuggestionView = IDL.Record({
+  'id' : IDL.Nat,
+  'createdAt' : Timestamp,
+  'text' : IDL.Text,
+  'author' : IDL.Principal,
+  'comments' : IDL.Vec(Comment),
+});
 
 export const idlService = IDL.Service({
+  'addComment' : IDL.Func([IDL.Nat, IDL.Text], [Comment], []),
   'addCustomToken' : IDL.Func(
       [IDL.Text, IDL.Opt(IDL.Text), IDL.Text, IDL.Nat8],
       [CustomToken],
@@ -50,10 +66,13 @@ export const idlService = IDL.Service({
   'getFavorites' : IDL.Func([], [IDL.Vec(Favorite)], ['query']),
   'getLabel' : IDL.Func([IDL.Text], [IDL.Opt(IDL.Text)], ['query']),
   'listCustomTokens' : IDL.Func([], [IDL.Vec(CustomToken)], ['query']),
+  'listSuggestions' : IDL.Func([], [IDL.Vec(SuggestionView)], ['query']),
   'ping' : IDL.Func([], [IDL.Record({ 'status' : IDL.Text })], ['query']),
+  'postSuggestion' : IDL.Func([IDL.Text], [SuggestionView], []),
   'removeCustomToken' : IDL.Func([IDL.Text], [IDL.Bool], []),
   'removeFavorite' : IDL.Func([IDL.Text], [], []),
   'removeLabel' : IDL.Func([IDL.Text], [], []),
+  'removeSuggestion' : IDL.Func([IDL.Nat], [], []),
   'schema' : IDL.Func([], [IDL.Text], ['query']),
   'setLabel' : IDL.Func([IDL.Text, IDL.Text], [], []),
 });
@@ -61,6 +80,14 @@ export const idlService = IDL.Service({
 export const idlInitArgs = [];
 
 export const idlFactory = ({ IDL }) => {
+  const Timestamp = IDL.Int;
+  const Comment = IDL.Record({
+    'id' : IDL.Nat,
+    'suggestionId' : IDL.Nat,
+    'createdAt' : Timestamp,
+    'text' : IDL.Text,
+    'author' : IDL.Principal,
+  });
   const CustomToken = IDL.Record({
     'decimals' : IDL.Nat8,
     'ledgerCanisterId' : IDL.Text,
@@ -86,8 +113,16 @@ export const idlFactory = ({ IDL }) => {
     'walletLabel' : IDL.Text,
   });
   const Favorite = IDL.Record({ 'address' : IDL.Text, 'pinnedAt' : IDL.Int });
+  const SuggestionView = IDL.Record({
+    'id' : IDL.Nat,
+    'createdAt' : Timestamp,
+    'text' : IDL.Text,
+    'author' : IDL.Principal,
+    'comments' : IDL.Vec(Comment),
+  });
   
   return IDL.Service({
+    'addComment' : IDL.Func([IDL.Nat, IDL.Text], [Comment], []),
     'addCustomToken' : IDL.Func(
         [IDL.Text, IDL.Opt(IDL.Text), IDL.Text, IDL.Nat8],
         [CustomToken],
@@ -100,10 +135,13 @@ export const idlFactory = ({ IDL }) => {
     'getFavorites' : IDL.Func([], [IDL.Vec(Favorite)], ['query']),
     'getLabel' : IDL.Func([IDL.Text], [IDL.Opt(IDL.Text)], ['query']),
     'listCustomTokens' : IDL.Func([], [IDL.Vec(CustomToken)], ['query']),
+    'listSuggestions' : IDL.Func([], [IDL.Vec(SuggestionView)], ['query']),
     'ping' : IDL.Func([], [IDL.Record({ 'status' : IDL.Text })], ['query']),
+    'postSuggestion' : IDL.Func([IDL.Text], [SuggestionView], []),
     'removeCustomToken' : IDL.Func([IDL.Text], [IDL.Bool], []),
     'removeFavorite' : IDL.Func([IDL.Text], [], []),
     'removeLabel' : IDL.Func([IDL.Text], [], []),
+    'removeSuggestion' : IDL.Func([IDL.Nat], [], []),
     'schema' : IDL.Func([], [IDL.Text], ['query']),
     'setLabel' : IDL.Func([IDL.Text, IDL.Text], [], []),
   });
